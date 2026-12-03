@@ -42,10 +42,12 @@ target_link_libraries(pico_ssd1306 pico_stdlib hardware_i2c)
 add_executable(HID_controllerV2
     src/main.cpp
     src/display.cpp
-    src/volume.cpp
-    # src/Buttons.cpp
-    # src/HID.cpp
-    # src/usb_descriptors.c
+    src/encoder.cpp
+    src/buttons.cpp
+    src/host_link.cpp
+    src/media_keys.cpp
+    src/usb_descriptors.c
+    
 )
 
 pico_set_program_name(HID_controllerV2 "HID_controllerV2")
@@ -64,9 +66,9 @@ target_link_libraries(HID_controllerV2
     pico_stdlib
     pico_unique_id
     hardware_i2c
-    hardware_adc
-    # tinyusb_device
-    # tinyusb_board
+    #hardware_adc #only used for pot
+    tinyusb_device
+    tinyusb_board
     pico_ssd1306
 )
 

@@ -47,3 +47,8 @@ void display::bar(int x, int y, int w, int h, int percent) {
 void display::show() {
     ssd1306_show(&disp); 
 }
+
+void display::power(bool on) {
+    if (on) ssd1306_poweron(&disp);    // [pico-ssd1306] panel on
+    else    ssd1306_poweroff(&disp);   // [pico-ssd1306] panel off
+}
